@@ -1,0 +1,270 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Math Class</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6fb;--card:#fff;--text:#151a2d;--muted:#5b6382;--line:#e3e6f2;--ac:#4f46e5;--ac2:#0ea5b7;--chip:#eceefb;--good:#15803d;--gbg:#e7f6ec;--bad:#b91c1c;--bbg:#fdeaea;--sh:0 1px 2px rgba(20,25,60,.06),0 8px 24px rgba(20,25,60,.06);color-scheme:light}
+:root[data-theme=dark]{--bg:#0e1020;--card:#171a2f;--text:#eceefb;--muted:#9aa1c6;--line:#2a2f4c;--ac:#9a9cff;--ac2:#34d3e6;--chip:#212545;--good:#4ade80;--gbg:#0f2f1f;--bad:#f87171;--bbg:#3a1719;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.6 "Noto Sans Bengali","Inter",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1280px;margin:0 auto;padding:18px clamp(16px,3vw,40px) 96px}
+#boot{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:50;transition:opacity .3s}
+#boot.off{opacity:0;pointer-events:none}
+.spin{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--ac);border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.btn{border:0;background:var(--ac);color:var(--card);border-radius:12px;padding:9px 18px;font-weight:700;transition:transform .15s,opacity .15s}.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.4;transform:none;cursor:default}
+.ghost{border:1px solid var(--line);background:none;color:var(--ac);border-radius:10px;padding:5px 12px;font-weight:600;font-size:13px}.ghost:hover{background:var(--chip)}.ghost.bad{color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--sh)}
+.chip{display:inline-block;font-size:12px;font-weight:600;color:var(--muted);background:var(--chip);padding:1px 10px;border-radius:99px}
+.muted{color:var(--muted)}h2{font-size:20px;margin:22px 0 10px}h1{margin:0}
+input,select{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;width:100%}input:focus,select:focus{border-color:var(--ac);outline:0}
+/* login */
+.lg{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/32px 32px;position:relative;overflow:hidden}
+.lg:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 45%,transparent,var(--bg) 85%)}
+.lg svg.curve{position:absolute;left:0;right:0;top:50%;width:100%;height:240px;transform:translateY(-50%);opacity:.9}
+.lg path{fill:none;stroke:var(--ac);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 2.6s .2s ease forwards}.lg path+path{stroke:var(--ac2);animation-delay:.7s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.lg .box{position:relative;z-index:1;text-align:center;max-width:420px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:28px;padding:34px 28px;box-shadow:var(--sh)}
+.lg h1{font-size:clamp(26px,6vw,34px);line-height:1.25;margin:6px 0 8px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:22px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:14px;padding:12px;font-weight:600;transition:box-shadow .2s}.gbtn:hover{box-shadow:0 4px 16px rgba(0,0,0,.15)}
+/* shell */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1280px;margin:0 auto;padding:10px clamp(16px,3vw,40px);display:flex;align-items:center;gap:12px}
+.brand{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}.brand i{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;display:grid;place-items:center;font-style:normal}
+.nav{display:flex;gap:4px;margin-left:auto}.nav button{border:0;background:none;padding:6px 14px;border-radius:99px;font-weight:600;color:var(--muted)}.nav button.on{background:var(--chip);color:var(--ac)}
+.av{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--line);cursor:pointer;background:var(--chip)}
+.menu{position:absolute;right:clamp(16px,3vw,40px);top:54px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:8px;min-width:200px}
+.menu div{padding:6px 10px}.menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:10px}.menu button:hover{background:var(--chip)}
+@media(max-width:640px){.nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));background:var(--card);border:1px solid var(--line);border-radius:99px;box-shadow:var(--sh);padding:6px;justify-content:space-around;margin:0;z-index:12}.nav button{flex:1;padding:8px 4px}.av{margin-left:auto}}
+.hello{padding:20px 26px;border-radius:24px;color:#fff;background:linear-gradient(135deg,#4338ca,#0e7490);box-shadow:var(--sh);position:relative;overflow:hidden}
+.hello:after{content:"∫ f(x)dx";position:absolute;right:18px;bottom:-12px;font:italic 700 64px/1 "Times New Roman",serif;opacity:.12}
+.hello h1{font-size:clamp(22px,5vw,30px)}.hello p{margin:4px 0 0;opacity:.9}
+.note{margin:14px 0 0;padding:12px 16px;border-radius:14px;background:var(--chip);border-left:4px solid var(--ac2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}.stats b{display:block;font-size:22px;color:var(--ac)}
+.list{display:grid;gap:8px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;transition:border-color .15s,transform .15s}.row.go{cursor:pointer}.row.go:hover{border-color:var(--ac);transform:translateY(-1px)}
+.row .t{flex:1;min-width:0}.row .t b{display:block;overflow:hidden;text-overflow:ellipsis}.row .t small{color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tabs button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 16px;font-weight:600;color:var(--muted)}.tabs button.on{background:var(--ac);border-color:var(--ac);color:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.ch{display:flex;gap:14px;align-items:center;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;cursor:pointer;text-align:left;transition:.18s}.ch:hover{border-color:var(--ac);transform:translateY(-2px);box-shadow:var(--sh)}
+.ch .g{flex:none;width:52px;height:52px;border-radius:14px;background:var(--chip);color:var(--ac);display:grid;place-items:center;font:italic 700 18px "Times New Roman",serif}
+.ch b{display:block;line-height:1.3}.ch small{color:var(--muted)}
+.mk{padding:14px 16px}.mk .bar{height:8px;border-radius:9px;background:var(--chip);margin-top:8px;overflow:hidden}.mk .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:9px}
+.mk .sc-v{font-size:20px;font-weight:700;color:var(--ac)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}td input{width:90px;padding:5px 8px}
+.drop{border:2px dashed var(--line);border-radius:18px;padding:26px;text-align:center;color:var(--muted);transition:.2s}.drop.hot{border-color:var(--ac);background:var(--chip)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.two{grid-template-columns:1fr}}
+/* viewer */
+#viewer{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;animation:vin .25s ease}@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+#viewer .vb{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--card)}#viewer .vb b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#viewer iframe{flex:1;border:0;width:100%;background:#fff}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:9px 18px;border-radius:99px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lg path{stroke-dashoffset:0}}
+
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:16px;align-items:stretch}
+.blk{display:flex;flex-direction:column;gap:6px;text-align:left;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);transition:.2s;position:relative;overflow:hidden;min-height:150px}
+button.blk:hover{transform:translateY(-3px);border-color:var(--ac)}
+.blk .g{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;display:grid;place-items:center;font:italic 700 18px "Times New Roman",serif}
+.blk h3{margin:6px 0 0;font-size:17px}.blk small{color:var(--muted)}
+.blk .go2{position:absolute;right:16px;top:16px;color:var(--muted);font-size:18px}
+.blk.wide{grid-column:span 2;cursor:default}.blk.wide .list{margin-top:6px}
+@media(max-width:700px){.blk.wide{grid-column:span 1}}
+.mini{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;cursor:pointer;background:var(--bg)}.mini:hover{background:var(--chip)}.mini b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.sc{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;text-align:left;transition:.18s}.sc:hover{border-color:var(--ac);transform:translateY(-2px);box-shadow:var(--sh)}
+.sc .t{flex:1;min-width:0}.sc .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sc .t small{color:var(--muted)}
+.ini{flex:none;width:44px;height:44px;border-radius:50%;background:var(--chip);color:var(--ac);display:grid;place-items:center;font-weight:700;font-size:18px}
+.ring{flex:none;width:48px;height:48px;border-radius:50%;background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--chip) 0);display:grid;place-items:center}.ring i{width:38px;height:38px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:700 11px/1 inherit;font-style:normal}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.seg button{border:0;background:var(--card);padding:8px 18px;font-weight:600;color:var(--muted)}.seg button.on{background:var(--ac);color:var(--card)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}@media(max-width:640px){.three{grid-template-columns:1fr}}
+.stg{position:relative;padding-right:52px}.stg>button{position:absolute;right:12px;top:12px}
+.lang{position:absolute;right:16px;top:16px;z-index:2}
+textarea{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font:13px/1.5 ui-monospace,monospace;color:inherit;min-height:90px}
+.bt{display:flex;gap:6px;align-items:center}.sub{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}.sub select{width:auto;min-width:150px}
+.sel2{width:auto!important;padding:5px 8px!important;font-size:13px}
+</style></head><body>
+<div id="boot"><div class="spin"></div></div><div id="root"></div><div id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+let lang=localStorage.getItem('mc-lang')||'en';
+const T={home:['Home','হোম'],chapters:['Chapters','অধ্যায়'],results:['Results','ফলাফল'],admin:['Admin','অ্যাডমিন'],settings:['Settings','সেটিংস'],signout:['Sign out','লগ আউট'],
+signin:['Continue with Google','Google দিয়ে চালিয়ে যাও'],tag:['Solve sheets, class tests and results in one place.','সল্ভ শিট, টেস্ট আর ফলাফল — সব এক জায়গায়।'],hsc:['HSC Mathematics','এইচএসসি গণিত'],
+gm:['Good morning','শুভ সকাল'],ga:['Good afternoon','শুভ অপরাহ্ন'],ge:['Good evening','শুভ সন্ধ্যা'],
+files:['Files','ফাইল'],exams:['Exams','পরীক্ষা'],students:['Students','শিক্ষার্থী'],pending:['Pending','অপেক্ষায়'],
+recent:['Recent uploads','সাম্প্রতিক আপলোড'],none:['Nothing here yet.','এখনো কিছু নেই।'],nofiles:['No files yet.','এখনো কোনো ফাইল নেই।'],open:['Open','খোলো'],
+back:['Back','ফিরে যাও'],allch:['All chapters','সব অধ্যায়'],p1:['Paper 1','১ম পত্র'],p2:['Paper 2','২য় পত্র'],search:['Search files…','ফাইল খোঁজো…'],nores:['No matches.','কিছু পাওয়া যায়নি।'],
+topavg:['Top averages','সেরা গড়'],viewall:['View all','সব দেখো'],avg:['Average','গড়'],best:['Best','সর্বোচ্চ'],roll:['Roll','রোল'],progress:['Progress (%)','অগ্রগতি (%)'],
+nomarks:['No marks recorded yet.','এখনো কোনো মার্কস নেই।'],rank:['Rank','র‍্যাংক'],cavg:['Class avg','ক্লাস গড়'],max:['Highest','সর্বোচ্চ'],total:['Total','মোট'],
+ty_solve:['Solve Sheet','সল্ভ শিট'],ty_qp:['Question Paper','প্রশ্নপত্র'],ty_other:['Other','অন্যান্য'],alltypes:['All types','সব ধরন'],
+language:['Language','ভাষা'],theme:['Theme','থিম'],light:['Light','লাইট'],dark:['Dark','ডার্ক'],account:['Account','অ্যাকাউন্ট'],
+waitt:['Awaiting approval','অনুমোদনের অপেক্ষায়'],waitp:['Your request has been sent. This page opens automatically once approved.','তোমার অনুরোধ পাঠানো হয়েছে। অনুমোদন পেলেই এই পাতা নিজে থেকে খুলবে।'],other:['Use another account','অন্য অ্যাকাউন্টে যাও'],
+ov:['Overview','ওভারভিউ'],up:['Upload','আপলোড'],blocks:['Blocks','ব্লক'],stu:['Students','শিক্ষার্থী'],ex:['Exams & Marks','পরীক্ষা ও মার্কস'],set:['Site settings','সাইট সেটিংস'],
+quick:['Quick actions','দ্রুত কাজ'],addstu:['Add student','শিক্ষার্থী যোগ'],newexam:['New exam','নতুন পরীক্ষা'],
+drop:['Drop HTML files here or click to choose (multiple allowed)','HTML ফাইল এখানে ফেলো বা ক্লিক করো (একসাথে অনেকগুলো)'],defaults:['Defaults for new files','নতুন ফাইলের ডিফল্ট'],
+paste:['Or paste HTML','অথবা HTML পেস্ট করো'],ptitle:['Title','নাম'],addp:['Add to queue','কিউতে যোগ করো'],queue:['Ready to upload','আপলোডের জন্য প্রস্তুত'],submit:['Submit all','সব সাবমিট করো'],
+chapter:['Chapter','অধ্যায়'],block:['Block','ব্লক'],type:['Type','ধরন'],manage:['Uploaded files','আপলোড করা ফাইল'],hide:['Hide','লুকাও'],publish:['Publish','প্রকাশ করো'],rename:['Rename','নাম'],del:['Delete','মোছো'],
+bname:['Name (English)','নাম (ইংরেজি)'],bnamebn:['Name (Bangla)','নাম (বাংলা)'],bglyph:['Symbol','চিহ্ন'],addblk:['Create block','ব্লক বানাও'],visible:['Visible','দৃশ্যমান'],
+req:['Sign-in requests','সাইন-ইন অনুরোধ'],approve:['Approve','অনুমোদন'],block_:['Revoke','বন্ধ করো'],roster:['Student roster','শিক্ষার্থী তালিকা'],sname:['Full name','পুরো নাম'],sroll:['Roll / ID','রোল / আইডি'],
+series:['Series','সিরিজ'],sernew:['New series (e.g. Class Test)','নতুন সিরিজ (যেমন ক্লাস টেস্ট)'],addser:['Add series','সিরিজ যোগ'],etitle:['Exam name (e.g. Class Test 1)','পরীক্ষার নাম (যেমন ক্লাস টেস্ট ১)'],mcq:['MCQ full marks','MCQ পূর্ণমান'],cq:['CQ full marks','CQ পূর্ণমান'],
+edate:['Date','তারিখ'],create:['Create','তৈরি করো'],entry:['Enter marks','মার্কস দাও'],pick:['Choose an exam','পরীক্ষা বেছে নাও'],save:['Save','সেভ করো'],saved:['Saved','সেভ হয়েছে'],delex:['Delete exam','পরীক্ষা মোছো'],noser:['No series','সিরিজ নেই'],
+sname_:['Site name','সাইটের নাম'],notice:['Notice (shown on Home)','নোটিশ (হোমে দেখাবে)'],uploaded:['Uploaded','আপলোড হয়েছে'],failed:['Upload failed: ','আপলোড হয়নি: '],uploading:['Uploading','আপলোড হচ্ছে'],
+confirmdel:['Delete this?','মুছে ফেলবে?'],loaderr:['Could not load this file. Check your connection and retry.','ফাইলটি লোড করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করো।'],err:['Something went wrong','কিছু একটা গোলমাল হয়েছে'],errp:['Reload the page. If it persists, contact your teacher.','পেজ রিলোড দাও। সমস্যা থাকলে স্যারকে জানাও।'],
+needn:['Enter a name and full marks','নাম আর পূর্ণমান দাও'],hasfiles:['Block still has files','ব্লকে এখনো ফাইল আছে'],unnamed:['Unsorted','অন্যান্য'],nostu:['No students yet.','এখনো কোনো শিক্ষার্থী নেই।'],
+from:['From','কোথা থেকে'],pos:['Order','ক্রম'],up_:['Up','উপরে'],dn_:['Down','নিচে'],nreq:['No sign-in requests.','কোনো অনুরোধ নেই।'],fs:['Fullscreen','ফুলস্ক্রিন'],noex:['No exams yet.','এখনো কোনো পরীক্ষা নেই।'],absent:['—','—']};
+const t=k=>(T[k]||[k,k])[lang==='bn'?1:0],N=x=>lang==='bn'?bn(x):String(x);
+const fdate=d=>d?(d.toDate?d.toDate():new Date(d)).toLocaleDateString(lang==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2600)};
+const th=localStorage.getItem('mc-theme');if(th)document.documentElement.dataset.theme=th;else if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark';
+firebase.initializeApp(FB);const auth=firebase.auth(),db=firebase.firestore(),TS=()=>firebase.firestore.FieldValue.serverTimestamp();
+const SEED=[[1,'ম্যাট্রিক্স ও নির্ণায়ক','Matrices & Determinants','[ ]'],[1,'ভেক্টর','Vectors','→'],[1,'সরলরেখা','Straight Lines','y=mx'],[1,'বৃত্ত','Circles','○'],[1,'বিন্যাস ও সমাবেশ','Permutations & Combinations','ⁿP'],[1,'ত্রিকোণমিতিক অনুপাত','Trigonometric Ratios','sin'],[1,'সংযুক্ত ও যৌগিক কোণের ত্রিকোণমিতিক অনুপাত','Associated & Compound Angles','A+B'],[1,'ফাংশন ও ফাংশনের লেখচিত্র','Functions & Graphs','f(x)'],[1,'অন্তরীকরণ','Differentiation','d/dx'],[1,'যোগজীকরণ','Integration','∫'],
+[2,'বাস্তব সংখ্যা ও অসমতা','Real Numbers & Inequalities','≤'],[2,'যোগাশ্রয়ী প্রোগ্রাম','Linear Programming','LP'],[2,'জটিল সংখ্যা','Complex Numbers','i'],[2,'বহুপদী ও বহুপদী সমীকরণ','Polynomials & Equations','P(x)'],[2,'দ্বিপদী বিস্তৃতি','Binomial Expansion','(a+b)ⁿ'],[2,'কণিক','Conics','y²'],[2,'বিপরীত ত্রিকোণমিতিক ফাংশন ও ত্রিকোণমিতিক সমীকরণ','Inverse Trig Functions & Equations','sin⁻¹'],[2,'স্থিতিবিদ্যা','Statics','⚖'],[2,'সমতলে বস্তুকণার গতি','Motion in a Plane','v=u+at'],[2,'বিস্তার পরিমাপ ও সম্ভাবনা','Dispersion & Probability','P(A)']];
+const SEEDB=[['Class Tests','ক্লাস টেস্ট','CT'],['Chapter-wise Tests','অধ্যায়ভিত্তিক টেস্ট','§'],['Concept Notes','কনসেপচুয়াল নোট','ƒ']];
+const TYPES=['solve','qp','other'];
+let me=null,isAdmin=false,prof=null,cfg={},chapters=[],blocks=[],mats=[],exams=[],series=[],roster=[],marks=[],users=[];
+let S={v:'home',paper:1,ch:null,blk:null,stu:null,ty:'',cf:'',tab:'ov',q:'',menu:false,ex:'',stage:[],dc:'',db:'',dt:'solve'};
+const html=new Map();
+const chn=c=>lang==='bn'?c.title:(c.en||c.title),bln=b=>lang==='bn'?(b.bn||b.en):(b.en||b.bn);
+const docs=q=>q.get().then(s=>s.docs.map(d=>({id:d.id,...d.data()})));
+async function loadAll(){
+  cfg=(await db.doc('config/app').get()).data()||{};
+  let [c,b]=await Promise.all([docs(db.collection('chapters')),docs(db.collection('blocks'))]);
+  if(isAdmin&&!c.length){const w=db.batch();SEED.forEach((s,i)=>w.set(db.collection('chapters').doc('c'+String(i+1).padStart(2,'0')),{paper:s[0],n:i,title:s[1],en:s[2],g:s[3]}));await w.commit();c=await docs(db.collection('chapters'))}
+  if(isAdmin&&!b.length){const w=db.batch();SEEDB.forEach((s,i)=>w.set(db.collection('blocks').doc(['ct','cw','cn'][i]),{en:s[0],bn:s[1],g:s[2],o:i,vis:true}));await w.commit();b=await docs(db.collection('blocks'))}
+  chapters=c.sort((x,y)=>x.n-y.n);blocks=b.sort((x,y)=>x.o-y.o);
+  const [m,e,se,st,mk,us]=await Promise.all([docs(isAdmin?db.collection('materials'):db.collection('materials').where('published','==',true)),docs(db.collection('exams')),docs(db.collection('series')),docs(db.collection('students')),docs(db.collection('marks')),isAdmin?docs(db.collection('users')):Promise.resolve([])]);
+  mats=m.sort((x,y)=>(y.at?.seconds||0)-(x.at?.seconds||0));exams=e.sort((x,y)=>(x.date||'').localeCompare(y.date||''));series=se;roster=st.sort((x,y)=>x.name.localeCompare(y.name));marks=mk;users=us;
+  S.dc=S.dc||(chapters[0]&&chapters[0].id)||'';S.db=S.db||(blocks[0]&&blocks[0].id)||'';
+}
+async function pack(text){const b=new TextEncoder().encode(text);if(!window.CompressionStream)return{b,gz:false};return{b:new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()),gz:true}}
+async function unpack(b,gz){return gz?new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(b)}
+async function upload(it){
+  const {b,gz}=await pack(it.text),CH=600000,n=Math.ceil(b.length/CH)||1,id=db.collection('materials').doc().id;
+  for(let i=0;i<n;i++)await db.collection('materials').doc(id).collection('c').doc(String(i)).set({d:firebase.firestore.Blob.fromUint8Array(b.slice(i*CH,(i+1)*CH))});
+  await db.collection('materials').doc(id).set({chapter:it.chapter,block:it.block,type:it.type,title:it.title,gz,n,size:b.length,published:true,at:TS()});
+}
+async function openMat(id){
+  const m=mats.find(x=>x.id===id);const v=document.createElement('div');v.id='viewer';
+  v.innerHTML=`<div class="vb"><button class="ghost" data-act="closeV">← ${t('back')}</button><b>${esc(m.title)}</b><button class="ghost" data-act="fsV">⛶ ${t('fs')}</button></div><div style="flex:1;display:grid;place-items:center"><div class="spin"></div></div>`;
+  document.body.appendChild(v);
+  try{
+    if(!html.has(id)){const cs=await docs(db.collection('materials').doc(id).collection('c'));cs.sort((a,b)=>a.id-b.id);const parts=cs.map(c=>c.d.toUint8Array()),all=new Uint8Array(parts.reduce((s,p)=>s+p.length,0));let o=0;parts.forEach(p=>{all.set(p,o);o+=p.length});html.set(id,await unpack(all,m.gz))}
+    const url=URL.createObjectURL(new Blob([html.get(id)],{type:'text/html'})),f=document.createElement('iframe');
+    f.setAttribute('sandbox','allow-scripts allow-popups allow-forms');f.src=url;v.lastElementChild.replaceWith(f);
+  }catch(e){console.error(e);v.lastElementChild.innerHTML=`<p class="muted">${t('loaderr')}</p>`}
+}
+/* ---------- helpers ---------- */
+const GOOGLE='<svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.7 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.9-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.2 0 11.4-2 15.2-5.5l-7.5-5.8c-2 1.4-4.7 2.3-7.7 2.3-6.3 0-11.7-4-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
+const siteName=()=>cfg.siteName||'Math Class';
+const avs=n=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#4f46e5"/><text x="20" y="27" font-size="19" text-anchor="middle" fill="#fff" font-family="sans-serif">${esc((n||'?')[0])}</text></svg>`);
+const greet=()=>{const h=new Date().getHours();return t(h<12?'gm':h<17?'ga':'ge')};
+const sel=(attrs,opts,v)=>`<select ${attrs}>${opts.map(o=>`<option value="${esc(o[0])}" ${o[0]==v?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
+const chOpts=()=>chapters.map(c=>[c.id,(c.paper==1?'P1 · ':'P2 · ')+chn(c)]),blOpts=()=>blocks.map(b=>[b.id,bln(b)]),tyOpts=()=>TYPES.map(k=>[k,t('ty_'+k)]);
+const mrow=m=>{const c=chapters.find(x=>x.id===m.chapter),b=blocks.find(x=>x.id===m.block);return `<div class="row go" data-act="open" data-id="${m.id}"><div class="t"><b>${esc(m.title)}</b><small>${b?esc(bln(b))+' · ':''}${c?esc(chn(c))+' · ':''}${fdate(m.at)}</small></div><span class="chip">${esc(t('ty_'+(m.type||'other')))}</span></div>`};
+const stRows=sid=>marks.filter(k=>k.student===sid).map(k=>({k,e:exams.find(x=>x.id===k.exam)})).filter(r=>r.e&&r.e.full).sort((a,b)=>(b.e.date||'').localeCompare(a.e.date||''));
+const stAvg=sid=>{const r=stRows(sid);return r.length?Math.round(r.reduce((s,x)=>s+x.k.score/x.e.full*100,0)/r.length):null};
+function mcard({k,e}){const p=Math.round(k.score/e.full*100),s=series.find(x=>x.id===e.series);return `<div class="card mk"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><b>${esc(e.title)} ${s?`<span class="chip">${esc(s.name)}</span>`:''}</b><span class="sc2 sc-v">${N(k.score)}<small class="muted">/${N(e.full)}</small></span></div><div class="bar"><i style="width:${Math.min(p,100)}%"></i></div><small class="muted">${e.date?fdate(e.date)+' · ':''}${e.mcq?`MCQ ${N(k.mcq??0)}/${N(e.mcq)} · CQ ${N(k.cq??0)}/${N(e.cq)} · `:''}${k.rank?`${t('rank')} ${N(k.rank)}/${N(e.cnt||'-')} · `:''}${e.avg!=null?`${t('cavg')} ${N(e.avg)} · `:''}${e.max!=null?`${t('max')} ${N(e.max)}`:''}</small></div>`}
+function spark(rs){const v=rs.slice().reverse().map(r=>Math.round(r.k.score/r.e.full*100));if(v.length<2)return '';const W=300,H=70,pts=v.map((y,i)=>[i*W/(v.length-1),H-6-y*(H-12)/100]);return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:80px"><polyline fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(p=>p.join(',')).join(' ')}"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--ac2)"/>`).join('')}</svg>`}
+const scard=s=>{const a=stAvg(s.id),n=stRows(s.id).length;return `<button class="sc" data-act="stu" data-id="${s.id}"><span class="ini">${esc(s.name[0])}</span><span class="t"><b>${esc(s.name)}</b><small>${s.roll?t('roll')+' '+esc(s.roll)+' · ':''}${N(n)} ${t('exams')}</small></span><span class="ring" style="--p:${a||0}"><i>${a==null?'–':N(a)+'%'}</i></span></button>`};
+/* ---------- views ---------- */
+function vLogin(){return `<div class="lg"><div class="lang seg"><button class="${lang=='en'?'on':''}" data-act="lang" data-id="en">EN</button><button class="${lang=='bn'?'on':''}" data-act="lang" data-id="bn">বাং</button></div><svg class="curve" viewBox="0 0 800 240" preserveAspectRatio="none"><path d="M0 120 C100 -20 200 -20 300 120 S500 260 600 120 S760 0 800 90"/><path d="M0 200 Q200 40 400 130 T800 60"/></svg><div class="box"><span class="chip">${t('hsc')}</span><h1>${esc(siteName())}</h1><p class="muted">${t('tag')}</p><button class="gbtn" data-act="login">${GOOGLE} ${t('signin')}</button><p class="muted" style="font-size:13px;margin:14px 0 0" id="lerr"></p></div></div>`}
+function vWait(){return `<div class="lg"><div class="box"><h1>${t('waitt')}</h1><p class="muted">${esc(me.displayName||'')} (${esc(me.email)}). ${t('waitp')}</p><button class="ghost" data-act="logout" style="margin-top:12px">${t('other')}</button></div></div>`}
+function vHome(){
+  const first=(me.displayName||'').split(' ')[0],top=roster.map(s=>({s,a:stAvg(s.id)})).filter(x=>x.a!=null).sort((a,b)=>b.a-a.a).slice(0,3);
+  return `<div class="hello"><h1>${greet()}, ${esc(first)}</h1><p>${fdate(new Date())}</p></div>${cfg.notice?`<div class="note">📣 ${esc(cfg.notice)}</div>`:''}
+  <div class="stats"><div><b>${N(mats.length)}</b><small class="muted">${t('files')}</small></div><div><b>${N(exams.length)}</b><small class="muted">${t('exams')}</small></div><div><b>${N(roster.length)}</b><small class="muted">${t('students')}</small></div></div>
+  <div class="blocks"><div class="blk wide"><small>${t('recent')}</small><div class="list">${mats.slice(0,5).map(m=>`<div class="mini" data-act="open" data-id="${m.id}"><b>${esc(m.title)}</b><span class="chip">${esc(t('ty_'+(m.type||'other')))}</span></div>`).join('')||`<p class="muted">${t('none')}</p>`}</div></div>
+  ${blocks.filter(b=>b.vis!==false||isAdmin).map(b=>{const ms=mats.filter(m=>m.block===b.id);return `<button class="blk" data-act="blk" data-id="${b.id}"><span class="go2">→</span><span class="g">${esc(b.g||'∑')}</span><h3>${esc(bln(b))}</h3><small>${N(ms.length)} ${t('files')}${ms[0]?' · '+esc(ms[0].title):''}</small></button>`}).join('')}
+  <button class="blk" data-act="go" data-id="marks"><span class="go2">→</span><span class="g">%</span><h3>${t('results')}</h3><small>${top.map(x=>esc(x.s.name.split(' ')[0])+' '+N(x.a)+'%').join(' · ')||t('nomarks')}</small></button></div>`}
+function vBlock(){const b=blocks.find(x=>x.id===S.blk);let ms=mats.filter(m=>m.block===S.blk);if(S.ty)ms=ms.filter(m=>m.type===S.ty);if(S.cf)ms=ms.filter(m=>m.chapter===S.cf);
+  return `<button class="ghost" data-act="go" data-id="home">← ${t('home')}</button><h2>${esc(bln(b))}</h2><div class="sub">${sel('data-d="ty" class="sel2"',[['',t('alltypes')],...tyOpts()],S.ty)}${sel('data-d="cf" class="sel2"',[['',t('allch')],...chOpts()],S.cf)}</div><div class="list">${ms.map(mrow).join('')||`<p class="muted">${t('nofiles')}</p>`}</div>`}
+function vChapters(){
+  if(S.ch){const c=chapters.find(x=>x.id===S.ch),ms=mats.filter(m=>m.chapter===S.ch);return `<button class="ghost" data-act="back">← ${t('allch')}</button><h2>${esc(chn(c))}</h2><div class="list">${ms.map(mrow).join('')||`<p class="muted">${t('nofiles')}</p>`}</div>`}
+  const q=S.q.trim().toLowerCase();
+  const body=q?`<div class="list">${mats.filter(m=>m.title.toLowerCase().includes(q)).map(mrow).join('')||`<p class="muted">${t('nores')}</p>`}</div>`:`<div class="grid">${chapters.filter(c=>c.paper===S.paper).map(c=>`<button class="ch" data-act="chap" data-id="${c.id}"><span class="g">${esc(c.g||'∑')}</span><span><b>${esc(chn(c))}</b><small>${N(mats.filter(m=>m.chapter===c.id).length)} ${t('files')}</small></span></button>`).join('')}</div>`;
+  return `<h2 style="margin-top:6px">${t('chapters')}</h2><input id="q" placeholder="${t('search')}" value="${esc(S.q)}"><div class="tabs"><button class="${S.paper==1?'on':''}" data-act="paper" data-id="1">${t('p1')}</button><button class="${S.paper==2?'on':''}" data-act="paper" data-id="2">${t('p2')}</button></div>${body}`}
+function vMarks(){
+  if(S.stu){const s=roster.find(x=>x.id===S.stu),rs=stRows(S.stu),a=stAvg(S.stu),bst=rs.length?Math.max(...rs.map(r=>Math.round(r.k.score/r.e.full*100))):null;
+    return `<button class="ghost" data-act="stu" data-id="">← ${t('results')}</button><h2>${esc(s.name)}</h2><div class="stats"><div><b>${a==null?'–':N(a)+'%'}</b><small class="muted">${t('avg')}</small></div><div><b>${bst==null?'–':N(bst)+'%'}</b><small class="muted">${t('best')}</small></div><div><b>${N(rs.length)}</b><small class="muted">${t('exams')}</small></div></div>${rs.length?`<div class="card" style="margin:12px 0"><small class="muted">${t('progress')}</small>${spark(rs)}</div><div class="grid">${rs.map(mcard).join('')}</div>`:`<p class="muted">${t('nomarks')}</p>`}`}
+  return `<h2 style="margin-top:6px">${t('results')}</h2><div class="sgrid">${roster.map(scard).join('')||`<p class="muted">${t('nostu')}</p>`}</div>`}
+function vSettings(){return `<h2 style="margin-top:6px">${t('settings')}</h2><div class="card" style="display:grid;gap:18px;max-width:520px"><div><b>${t('language')}</b><br><div class="seg" style="margin-top:6px"><button class="${lang=='en'?'on':''}" data-act="lang" data-id="en">English</button><button class="${lang=='bn'?'on':''}" data-act="lang" data-id="bn">বাংলা</button></div></div><div><b>${t('theme')}</b><br><div class="seg" style="margin-top:6px"><button class="${document.documentElement.dataset.theme!='dark'?'on':''}" data-act="theme" data-id="light">${t('light')}</button><button class="${document.documentElement.dataset.theme=='dark'?'on':''}" data-act="theme" data-id="dark">${t('dark')}</button></div></div><div><b>${t('account')}</b><br><small class="muted">${esc(me.email)}</small><br><button class="ghost" style="margin-top:6px" data-act="logout">${t('signout')}</button></div></div>`}
+function vAdmin(){
+  const tabs=['ov','up','blk','stu','ex','set'],tl={ov:'ov',up:'up',blk:'blocks',stu:'stu',ex:'ex',set:'set'};let b='';
+  const pend=users.filter(u=>!u.approved&&u.email.toLowerCase()!==OWNER);
+  if(S.tab==='ov')b=`<div class="stats"><div><b>${N(roster.length)}</b><small class="muted">${t('students')}</small></div><div><b>${N(pend.length)}</b><small class="muted">${t('pending')}</small></div><div><b>${N(mats.length)}</b><small class="muted">${t('files')}</small></div><div><b>${N(exams.length)}</b><small class="muted">${t('exams')}</small></div><div><b>${N(blocks.length)}</b><small class="muted">${t('blocks')}</small></div></div><h2>${t('quick')}</h2><div class="tabs"><button data-act="atab" data-id="up">⬆ ${t('up')}</button><button data-act="atab" data-id="stu">+ ${t('addstu')}</button><button data-act="atab" data-id="ex">+ ${t('newexam')}</button><button data-act="atab" data-id="blk">+ ${t('block')}</button></div><h2>${t('recent')}</h2><div class="list">${mats.slice(0,6).map(mrow).join('')||`<p class="muted">${t('none')}</p>`}</div>`;
+  if(S.tab==='up'){b=`<div class="card"><b>${t('defaults')}</b><div class="three">${sel('data-d="dc"',chOpts(),S.dc)}${sel('data-d="db"',blOpts(),S.db)}${sel('data-d="dt"',tyOpts(),S.dt)}</div><label class="drop" id="drop" style="display:block;margin-top:12px">${t('drop')}<input id="files" type="file" accept=".html,.htm" multiple hidden></label><details style="margin-top:12px"><summary class="muted">${t('paste')}</summary><input id="ptt" placeholder="${t('ptitle')}" style="margin:8px 0"><textarea id="pt" placeholder="<!doctype html>…"></textarea><button class="ghost" style="margin-top:6px" data-act="addp">${t('addp')}</button></details></div>
+  ${S.stage.length?`<h2>${t('queue')} (${N(S.stage.length)})</h2><div class="list">${S.stage.map((s,i)=>`<div class="card stg"><input data-sf="title" data-i="${i}" value="${esc(s.title)}"><div class="three">${sel(`data-sf="chapter" data-i="${i}"`,chOpts(),s.chapter)}${sel(`data-sf="block" data-i="${i}"`,blOpts(),s.block)}${sel(`data-sf="type" data-i="${i}"`,tyOpts(),s.type)}</div><button class="ghost bad" data-act="unstage" data-id="${i}">✕</button></div>`).join('')}</div><p><button class="btn" data-act="submitst">${t('submit')}</button> <span class="muted" id="ups"></span></p>`:''}
+  <h2>${t('manage')}</h2><div class="list">${mats.map(m=>`<div class="card" style="padding:12px 14px"><div class="bt"><b style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">${esc(m.title)}</b><button class="ghost" data-act="pub" data-id="${m.id}">${m.published?t('hide'):t('publish')}</button><button class="ghost" data-act="ren" data-id="${m.id}">${t('rename')}</button><button class="ghost bad" data-act="del" data-id="${m.id}">${t('del')}</button></div><div class="sub">${sel(`class="sel2" data-mf="chapter" data-id="${m.id}"`,chOpts(),m.chapter)}${sel(`class="sel2" data-mf="block" data-id="${m.id}"`,blOpts(),m.block)}${sel(`class="sel2" data-mf="type" data-id="${m.id}"`,tyOpts(),m.type)}</div></div>`).join('')}</div>`}
+  if(S.tab==='blk')b=`<div class="card"><div class="three"><input id="bn1" placeholder="${t('bname')}"><input id="bn2" placeholder="${t('bnamebn')}"><input id="bn3" placeholder="${t('bglyph')}" maxlength="4"></div><p><button class="btn" data-act="addblk">${t('addblk')}</button></p></div><div class="list" style="margin-top:12px">${blocks.map((x,i)=>`<div class="row"><span class="ini" style="width:38px;height:38px;font-size:14px">${esc(x.g||'∑')}</span><div class="t"><b>${esc(bln(x))}</b><small>${N(mats.filter(m=>m.block===x.id).length)} ${t('files')}${x.vis===false?' · hidden':''}</small></div><button class="ghost" data-act="bmv" data-id="${x.id}" data-d="-1" ${i?'':'disabled'}>↑</button><button class="ghost" data-act="bmv" data-id="${x.id}" data-d="1" ${i<blocks.length-1?'':'disabled'}>↓</button><button class="ghost" data-act="bren" data-id="${x.id}">${t('rename')}</button><button class="ghost" data-act="bvis" data-id="${x.id}">${x.vis===false?t('publish'):t('hide')}</button><button class="ghost bad" data-act="bdel" data-id="${x.id}">${t('del')}</button></div>`).join('')}</div>`;
+  if(S.tab==='stu')b=`<div class="card"><div class="two"><input id="sn1" placeholder="${t('sname')}"><input id="sn2" placeholder="${t('sroll')}"></div><p><button class="btn" data-act="addstu">${t('addstu')}</button></p></div><h2>${t('roster')} (${N(roster.length)})</h2><div class="list">${roster.map(s=>`<div class="row"><span class="ini" style="width:38px;height:38px;font-size:14px">${esc(s.name[0])}</span><div class="t"><b>${esc(s.name)}</b><small>${esc(s.roll||'')}</small></div><button class="ghost" data-act="sren" data-id="${s.id}">${t('rename')}</button><button class="ghost bad" data-act="sdel" data-id="${s.id}">${t('del')}</button></div>`).join('')||`<p class="muted">${t('nostu')}</p>`}</div><h2>${t('req')}</h2><div class="list">${users.filter(u=>u.email.toLowerCase()!==OWNER).sort((a,b)=>a.approved-b.approved).map(u=>`<div class="row"><img class="av" src="${esc(u.photo||avs(u.name))}" alt=""><div class="t"><b>${esc(u.name)}</b><small>${esc(u.email)}</small></div><button class="ghost ${u.approved?'bad':''}" data-act="appr" data-id="${u.id}">${u.approved?t('block_'):t('approve')}</button></div>`).join('')||`<p class="muted">${t('nreq')}</p>`}</div>`;
+  if(S.tab==='ex'){const e=exams.find(x=>x.id===S.ex);
+    b=`<div class="card"><div class="two"><input id="sr" placeholder="${t('sernew')}"><button class="btn" data-act="addser">${t('addser')}</button></div></div><div class="card" style="margin-top:12px"><div class="two">${sel('id="exs"',[['',t('noser')],...series.map(s=>[s.id,s.name])],'')}<input id="en" placeholder="${t('etitle')}"></div><div class="three"><input id="em" type="number" min="0" placeholder="${t('mcq')}"><input id="ec" type="number" min="0" placeholder="${t('cq')}"><input id="ed" type="date"></div><p><button class="btn" data-act="newex">${t('create')}</button></p></div><h2>${t('entry')}</h2>${sel('id="exsel"',[['',t('pick')],...exams.map(x=>[x.id,x.title])],S.ex)}
+    ${e?`<div class="card" style="margin-top:12px;overflow-x:auto"><table><tr><th>${t('students')}</th><th>MCQ / ${N(e.mcq||0)}</th><th>CQ / ${N(e.cq||0)}</th><th>${t('total')} / ${N(e.full)}</th></tr>${roster.map(u=>{const k=marks.find(x=>x.id===e.id+'_'+u.id)||{};return `<tr data-row="${u.id}"><td>${esc(u.name)}</td><td><input type="number" step="0.5" data-p="mcq" value="${k.mcq??''}"></td><td><input type="number" step="0.5" data-p="cq" value="${k.cq??''}"></td><td><b class="tt">${k.score??''}</b></td></tr>`}).join('')}</table><p><button class="btn" data-act="savem">${t('save')}</button> <button class="ghost bad" data-act="delex">${t('delex')}</button></p></div>`:''}`}
+  if(S.tab==='set')b=`<div class="card" style="max-width:560px"><label>${t('sname_')}</label><input id="sn" value="${esc(cfg.siteName||'')}" placeholder="Math Class"><label style="display:block;margin-top:10px">${t('notice')}</label><input id="nt" value="${esc(cfg.notice||'')}"><p><button class="btn" data-act="saves">${t('save')}</button></p></div>`;
+  return `<div class="tabs">${tabs.map(x=>`<button class="${S.tab==x?'on':''}" data-act="atab" data-id="${x}">${t(tl[x])}</button>`).join('')}</div>${b}`}
+function shell(inner){return `<header class="top"><div class="in"><div class="brand"><i>∑</i>${esc(siteName())}</div><nav class="nav">${[['home','home'],['chap','chapters'],['marks','results'],...(isAdmin?[['admin','admin']]:[])].map(n=>`<button class="${S.v==n[0]||(n[0]=='home'&&S.v=='block')?'on':''}" data-act="go" data-id="${n[0]}">${t(n[1])}</button>`).join('')}</nav><img class="av" data-act="menu" src="${esc(me.photoURL||avs(me.displayName))}" alt=""></div>${S.menu?`<div class="menu"><div><b>${esc(me.displayName||'')}</b><br><small class="muted">${esc(me.email)}</small></div><button data-act="go" data-id="settings">⚙ ${t('settings')}</button><button data-act="logout">${t('signout')}</button></div>`:''}</header><main class="wrap">${inner}</main>`}
+function render(){const r=$('#root');document.documentElement.lang=lang;
+  if(!me)r.innerHTML=vLogin();else if(!prof||!prof.approved&&!isAdmin)r.innerHTML=vWait();
+  else{const f={home:vHome,block:vBlock,chap:vChapters,marks:vMarks,settings:vSettings,admin:vAdmin}[S.v]||vHome;const y=scrollY;r.innerHTML=shell(f());bind();scrollTo(0,y)}
+  $('#boot').classList.add('off')}
+function bind(){const f=$('#files'),d=$('#drop');
+  if(f){f.onchange=()=>addFiles([...f.files]);['dragenter','dragover'].forEach(n=>d.addEventListener(n,e=>{e.preventDefault();d.classList.add('hot')}));['dragleave','drop'].forEach(n=>d.addEventListener(n,e=>{e.preventDefault();d.classList.remove('hot')}));d.addEventListener('drop',e=>addFiles([...e.dataTransfer.files].filter(x=>/\.html?$/i.test(x.name))))}
+  const q=$('#q');if(q)q.oninput=()=>{S.q=q.value;render();const n=$('#q');n.focus();n.setSelectionRange(99,99)};
+  const es=$('#exsel');if(es)es.onchange=()=>{S.ex=es.value;render()}}
+async function addFiles(fl){for(const f of fl){const text=await f.text();S.stage.push({text,title:(text.match(/<title>([^<]*)<\/title>/i)||[])[1]?.trim()||f.name.replace(/\.html?$/i,''),chapter:S.dc,block:S.db,type:S.dt})}render()}
+const num=v=>v===''||v==null?null:+v;
+/* ---------- actions ---------- */
+const swap=async(a,b)=>{const w=db.batch();w.update(db.doc('blocks/'+a.id),{o:b.o});w.update(db.doc('blocks/'+b.id),{o:a.o});await w.commit();const o=a.o;a.o=b.o;b.o=o;blocks.sort((x,y)=>x.o-y.o)};
+const A={
+ login:async()=>{try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')return auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')$('#lerr').textContent=e.code}},
+ logout:()=>{S.menu=false;S.v='home';auth.signOut()},menu:()=>{S.menu=!S.menu;render()},
+ theme:d=>{document.documentElement.dataset.theme=d.id;localStorage.setItem('mc-theme',d.id);render()},lang:d=>{lang=d.id;localStorage.setItem('mc-lang',lang);render()},
+ go:d=>{S.v=d.id;S.ch=null;S.stu=null;S.menu=false;render();scrollTo(0,0)},paper:d=>{S.paper=+d.id;render()},chap:d=>{S.ch=d.id;render();scrollTo(0,0)},back:()=>{S.ch=null;render()},
+ blk:d=>{S.v='block';S.blk=d.id;S.ty='';S.cf='';render();scrollTo(0,0)},stu:d=>{S.stu=d.id||null;render();scrollTo(0,0)},open:d=>openMat(d.id),
+ closeV:()=>$('#viewer').remove(),fsV:()=>{const f=$('#viewer iframe');f&&f.requestFullscreen&&f.requestFullscreen()},atab:d=>{S.tab=d.id;render()},
+ appr:async d=>{const u=users.find(x=>x.id===d.id);await db.doc('users/'+u.id).update({approved:!u.approved});u.approved=!u.approved;render()},
+ pub:async d=>{const m=mats.find(x=>x.id===d.id);await db.doc('materials/'+m.id).update({published:!m.published});m.published=!m.published;render()},
+ ren:async d=>{const m=mats.find(x=>x.id===d.id),v=prompt(t('rename'),m.title);if(v){await db.doc('materials/'+m.id).update({title:v});m.title=v;render()}},
+ del:async d=>{if(!confirm(t('confirmdel')))return;const r=db.doc('materials/'+d.id);for(const c of (await r.collection('c').get()).docs)await c.ref.delete();await r.delete();mats=mats.filter(x=>x.id!==d.id);html.delete(d.id);render()},
+ unstage:d=>{S.stage.splice(+d.id,1);render()},
+ addp:()=>{const x=$('#pt').value.trim();if(!x)return;S.stage.push({text:x,title:$('#ptt').value.trim()||(x.match(/<title>([^<]*)<\/title>/i)||[])[1]||'Untitled',chapter:S.dc,block:S.db,type:S.dt});render()},
+ submitst:async()=>{const o=$('#ups');let i=0;for(const it of S.stage){o.textContent=`${t('uploading')} ${N(++i)}/${N(S.stage.length)}: ${it.title}`;try{await upload(it)}catch(e){console.error(e);toast(t('failed')+it.title)}}S.stage=[];await loadAll();toast(t('uploaded'));render()},
+ addblk:async()=>{const en=$('#bn1').value.trim(),bn_=$('#bn2').value.trim();if(!en&&!bn_)return toast(t('needn'));await db.collection('blocks').add({en:en||bn_,bn:bn_||en,g:$('#bn3').value.trim()||'∑',o:blocks.length?Math.max(...blocks.map(b=>b.o))+1:0,vis:true});await loadAll();render()},
+ bmv:async d=>{const i=blocks.findIndex(x=>x.id===d.id),j=i+ +d.d;if(blocks[j]){await swap(blocks[i],blocks[j]);render()}},
+ bren:async d=>{const b=blocks.find(x=>x.id===d.id),e=prompt(t('bname'),b.en),n=prompt(t('bnamebn'),b.bn);if(e||n){const v={en:e||b.en,bn:n||b.bn};await db.doc('blocks/'+b.id).update(v);Object.assign(b,v);render()}},
+ bvis:async d=>{const b=blocks.find(x=>x.id===d.id),v=b.vis===false;await db.doc('blocks/'+b.id).update({vis:v});b.vis=v;render()},
+ bdel:async d=>{if(mats.some(m=>m.block===d.id))return toast(t('hasfiles'));if(!confirm(t('confirmdel')))return;await db.doc('blocks/'+d.id).delete();await loadAll();render()},
+ addstu:async()=>{const n=$('#sn1').value.trim();if(!n)return toast(t('needn'));await db.collection('students').add({name:n,roll:$('#sn2').value.trim()});await loadAll();render()},
+ sren:async d=>{const s=roster.find(x=>x.id===d.id),v=prompt(t('rename'),s.name);if(v){await db.doc('students/'+s.id).update({name:v});await loadAll();render()}},
+ sdel:async d=>{if(!confirm(t('confirmdel')))return;const w=db.batch();marks.filter(k=>k.student===d.id).forEach(k=>w.delete(db.doc('marks/'+k.id)));w.delete(db.doc('students/'+d.id));await w.commit();await loadAll();render()},
+ addser:async()=>{const n=$('#sr').value.trim();if(!n)return;await db.collection('series').add({name:n});await loadAll();render()},
+ newex:async()=>{const ti=$('#en').value.trim(),m=+$('#em').value||0,c=+$('#ec').value||0;if(!ti||m+c<=0)return toast(t('needn'));const r=await db.collection('exams').add({title:ti,series:$('#exs').value,mcq:m,cq:c,full:m+c,date:$('#ed').value||''});S.ex=r.id;await loadAll();render()},
+ savem:async()=>{const e=exams.find(x=>x.id===S.ex),rows=[...document.querySelectorAll('[data-row]')].map(r=>{const [a,b]=[...r.querySelectorAll('input')].map(i=>num(i.value));return{u:r.dataset.row,m:a,c:b,s:a==null&&b==null?null:(a||0)+(b||0)}}),got=rows.filter(r=>r.s!==null),w=db.batch();
+  rows.filter(r=>r.s===null).forEach(r=>w.delete(db.doc('marks/'+e.id+'_'+r.u)));
+  got.forEach(r=>w.set(db.doc('marks/'+e.id+'_'+r.u),{student:r.u,exam:e.id,mcq:r.m??0,cq:r.c??0,score:r.s,rank:1+got.filter(x=>x.s>r.s).length}));
+  const sc=got.map(r=>r.s);w.update(db.doc('exams/'+e.id),{cnt:got.length,avg:sc.length?Math.round(sc.reduce((a,c)=>a+c,0)/sc.length*10)/10:null,max:sc.length?Math.max(...sc):null});
+  await w.commit();await loadAll();toast(t('saved'));render()},
+ delex:async()=>{if(!confirm(t('confirmdel')))return;const w=db.batch();marks.filter(k=>k.exam===S.ex).forEach(k=>w.delete(db.doc('marks/'+k.id)));w.delete(db.doc('exams/'+S.ex));await w.commit();S.ex='';await loadAll();render()},
+ saves:async()=>{cfg={...cfg,siteName:$('#sn').value.trim(),notice:$('#nt').value.trim()};await db.doc('config/app').set(cfg);toast(t('saved'));render()}};
+document.addEventListener('click',e=>{const x=e.target.closest('[data-act]');if(x){const f=A[x.dataset.act];f&&f(x.dataset,x)}else if(S.menu&&!e.target.closest('.menu')){S.menu=false;render()}});
+document.addEventListener('input',e=>{const x=e.target;if(x.dataset.sf!==undefined)S.stage[x.dataset.i][x.dataset.sf]=x.value;else if(x.dataset.d){S[x.dataset.d]=x.value;if(x.tagName=='SELECT'&&(S.v=='block'))render()}else if(x.dataset.p){const r=x.closest('tr'),v=[...r.querySelectorAll('input')].map(i=>num(i.value));r.querySelector('.tt').textContent=v[0]==null&&v[1]==null?'':(v[0]||0)+(v[1]||0)}});
+document.addEventListener('change',async e=>{const x=e.target;if(x.dataset.mf){const m=mats.find(y=>y.id===x.dataset.id);await db.doc('materials/'+m.id).update({[x.dataset.mf]:x.value});m[x.dataset.mf]=x.value;toast(t('saved'))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#viewer'))A.closeV()});
+/* ---------- boot ---------- */
+let unsub=null;
+auth.onAuthStateChanged(async u=>{
+  if(unsub){unsub();unsub=null}
+  me=u;prof=null;if(!u){render();return}
+  isAdmin=(u.email||'').toLowerCase()===OWNER&&u.emailVerified;
+  try{
+    const ref=db.doc('users/'+u.uid);let s=await ref.get();
+    if(!s.exists){await ref.set({name:u.displayName||u.email,email:u.email,photo:u.photoURL||'',approved:isAdmin,createdAt:TS()});s=await ref.get()}
+    prof=s.data();
+    if(prof.approved||isAdmin){await loadAll();render()}
+    else{render();unsub=ref.onSnapshot(async d=>{if(d.data()&&d.data().approved){prof=d.data();await loadAll();render()}})}
+  }catch(e){console.error(e);$('#root').innerHTML=`<div class="lg"><div class="box"><h1>${t('err')}</h1><p class="muted">${t('errp')}</p></div></div>`;$('#boot').classList.add('off')}
+});
+</script></body></html>
